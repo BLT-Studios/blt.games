@@ -33,6 +33,7 @@ button:active,.button:active { transform:scale(.97) }
 .bread { width:clamp(3.4rem,4.4vw,5.25rem) }
 .brand { width:clamp(8.75rem,11.6vw,13rem) }
 .company .bread { transition:transform var(--motion) }
+.mast .short-name { display:none }
 .mast nav { display:flex; align-items:center; gap:clamp(1.5rem,3.75vw,5rem) }
 nav a,.link,.button,.swap { display:inline-flex; align-items:center; justify-content:center; gap:.7rem; min-height:3rem; font-weight:600; line-height:1.2 }
 .link span { font-size:1.28em; font-weight:400; transition:transform var(--motion) }
@@ -41,15 +42,15 @@ nav a,.link,.button,.swap { display:inline-flex; align-items:center; justify-con
 .hero,.intro { position:relative; isolation:isolate; display:grid; align-content:end; min-height:max(42rem,100svh); padding:12rem var(--gutter) clamp(7rem,12.75svh,11rem) }
 .waters,.waters::after,.ocean,.ocean::after,.backdrop,.ocean video { position:absolute; inset:0; width:100%; height:100% }
 .waters,.ocean { z-index:-1; overflow:hidden; background:var(--deck) }
-.waters::after,.ocean::after { content:""; background:linear-gradient(180deg,rgba(1,11,14,.69) 0%,rgba(1,11,14,.07) 20%,rgba(1,11,14,.01) 38%,rgba(1,11,14,.72) 72%,rgba(1,11,14,.94) 100%) } /* Neutral scrim for text over the full-bleed footage. taste-skill-ignore */
+.waters::after,.ocean::after { content:""; background:linear-gradient(180deg,rgba(1,11,14,.69) 0%,rgba(1,11,14,.07) 20%,rgba(1,11,14,.05) 34%,rgba(1,11,14,.65) 61%,rgba(1,11,14,.75) 72%,rgba(1,11,14,.94) 100%) } /* Neutral scrim for text over the full-bleed footage. taste-skill-ignore */
 .backdrop,.ocean video { object-fit:cover; object-position:50% 50%; transition:opacity 1s ease }
 .backdrop + .backdrop,.ocean video { object-position:60% 50% }
 .backdrop + .backdrop { opacity:0 }
 .above .backdrop + .backdrop { opacity:1 }
 .poster { display:grid; justify-items:center; text-align:center; justify-self:stretch; align-items:end; color:var(--paper) }
-.poster h1 { width:min(72vw,120svh,92rem) }
+.poster h1 { width:min(70vw,113svh,92rem) }
 .poster h1 img { width:100% }
-.poster p { font:400 clamp(1.35rem,1.88vw,2.15rem)/1.25 var(--display); margin-top:clamp(1.75rem,3.8svh,2.8rem); text-wrap:balance }
+.poster p { font:400 clamp(1.35rem,1.88vw,2.15rem)/1.25 var(--display); margin-top:clamp(1.5rem,3.3svh,2.45rem); text-wrap:balance }
 .poster .actions { justify-content:center }
 .hero-foot { position:absolute; inset:auto var(--gutter) clamp(1rem,3.25svh,3.25rem); display:flex; align-items:center; justify-content:space-between; gap:1rem }
 .hero-foot p { font-size:1rem; color:var(--mist) }
@@ -80,7 +81,7 @@ footer .bread { width:3.5rem }
 /* Game page */
 .intro { min-height:max(38rem,92svh); padding-bottom:clamp(4rem,9svh,8rem) }
 .intro .poster { text-align:left; justify-items:start }
-.intro .poster h1 { width:min(62vw,102svh,78rem) }
+.intro .poster h1 { width:min(60vw,99svh,78rem) }
 .intro .poster p { max-width:50ch; text-wrap:balance }
 .case { align-items:start }
 .case .story { position:sticky; top:15svh }
@@ -119,6 +120,7 @@ body:has(dialog[open]) { overflow:hidden }
 dialog { color:var(--paper); background:var(--deck); width:min(92vw,1680px); max-width:none; max-height:95svh; padding:0; border:none; overscroll-behavior:contain }
 dialog::backdrop { background:rgb(0 6 8/.89) }
 .dialog-head,.dialog-foot { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem clamp(1rem,2.3vw,2.5rem) }
+.dialog-head button { flex:0 0 auto }
 .dialog-head h2 { font:500 1.12rem/1.25 var(--body); letter-spacing:0 }
 dialog video,.large-frame { width:100%; height:auto; max-height:calc(94svh - 11rem); object-fit:contain; background:#000 }
 .dialog-foot { align-items:baseline }
@@ -156,6 +158,10 @@ details p { max-width:58ch; margin-block:1.2rem }
   .picture img,.pair img { aspect-ratio:1.99; object-position:65% 50% }
   .lab figure img { aspect-ratio:1.5 }
   .studio { grid-template-columns:4fr 5.5fr }
+}
+@media (max-width:600px) {
+  .mast .full-name { display:none }
+  .mast .short-name { display:inline }
 }
 @media (max-width:700px) {
   .mast { gap:.7rem; padding-block:.9rem }

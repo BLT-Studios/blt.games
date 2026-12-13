@@ -76,7 +76,7 @@ const cues = [
   [46.13, 49.27, "[The strings quicken]"],
   [49.63, 54.85, "[Horns and violins swell]"],
   [55.55, 58.42, "[Handwritten warning]\nYOU’RE DONE. NO MORE DIVING."],
-  [58.69, 63.9, "TIDEBOUND\n[The opening piano phrase returns]"]
+  [58.69, 63.9, "TIDEBOUND: CASPIAN SOUND\n[The opening piano phrase returns]"]
 ];
 
 const scenes = [
@@ -94,21 +94,21 @@ const scenes = [
   [46.5, 'A security camera watches. A slick shimmers on the surface.'],
   [49.5, 'The music builds. A light glows in the depths.'],
   [55.5, 'A handwritten warning reads “You’re done. No more diving.”'],
-  [58.5, 'Tidebound. The music fades.']
+  [58.5, 'Tidebound: Caspian Sound. The music fades.']
 ];
 
 const gameplayCues = [
   [0, 4, '[Instrumental music begins]'],
   [8, 11, '[The strings rise]'],
   [16, 20, '[A steady pulse under the melody]'],
-  [27, 30, 'TIDEBOUND\n[Music fades]']
+  [27, 30, 'Tidebound: Caspian Sound\n[Music fades]']
 ];
 const gameplayScenes = [
   [0, 'An instrumental score plays over clips recorded in two development builds. From the helm, the player checks a chart and turns away from the dock.'],
   [7.5, 'Underwater, the player swims toward a ladder and surfaces by the station.'],
   [14.27, 'Inside the field lab, the player scans a sealed sample, picks it up and inserts it into the analyzer.'],
   [24, 'An in-engine view shows the marina at sundown.'],
-  [27, 'Tidebound. The music fades.']
+  [27, 'Tidebound: Caspian Sound. The music fades.']
 ];
 
 function enableFilm(selector, label, title, captionLines, descriptions, isGameplay = false) {
@@ -167,7 +167,7 @@ function enableFrames(frames) {
     image: figure.querySelector('img'),
     name: figure.querySelector('figcaption').textContent
   }));
-  const dialog = modal('still-title', 'Last Known Position · Cinematic stills');
+  const dialog = modal('still-title', 'Tidebound: Caspian Sound · Cinematic stills');
   const full = document.createElement('img');
   full.className = 'large-frame';
   full.width = 1920;
@@ -262,8 +262,8 @@ function enableFrames(frames) {
 }
 
 if (supportsDialog) {
-  enableFilm('[data-film]', 'film-title', 'Tidebound · Last Known Position', cues, scenes);
-  enableFilm('[data-playtest]', 'playtest-title', 'Fieldwork · Development gameplay', gameplayCues, gameplayScenes, true);
+  enableFilm('[data-film]', 'film-title', 'Tidebound: Caspian Sound · Last Known Position', cues, scenes);
+  enableFilm('[data-playtest]', 'playtest-title', 'Tidebound: Caspian Sound · Fieldwork', gameplayCues, gameplayScenes, true);
   const frames = document.querySelector('.frames');
   if (frames) enableFrames(frames);
 }
